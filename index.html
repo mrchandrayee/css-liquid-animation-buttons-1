@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b13">
+  <title>CSS Liquid Animation Buttons</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <p class="eyebrow">PURE CSS INTERACTION</p>
+      <h1>CSS Liquid Animation Buttons</h1>
+      <p class="subtitle">Five liquid-inspired button effects. Hover, click, and explore.</p>
+    </header>
+
+    <section class="button-grid" aria-label="Liquid animation button examples">
+      <article class="demo-card">
+        <div class="card-label">01 / LIQUID FILL</div>
+        <div class="stage"><button class="liquid-btn fill" type="button"><span>EXPLORE</span></button></div>
+        <div class="card-footer"><span>Liquid Fill</span><button class="copy-btn" data-code="fillCode">Copy CSS</button></div>
+        <pre><code id="fillCode">.fill {
+  color: #07121c;
+  background: #00d9f5;
+  overflow: hidden;
+  isolation: isolate;
+}
+.fill::before {
+  content: "";
+  position: absolute;
+  inset: 100% 0 0;
+  z-index: -1;
+  border-radius: 45% 45% 0 0;
+  background: #00f0ff;
+  transition: inset .45s ease, border-radius .45s ease;
+}
+.fill:hover::before {
+  inset: -20% 0 0;
+  border-radius: 0;
+}</code></pre>
+      </article>
+
+      <article class="demo-card">
+        <div class="card-label">02 / WAVE LIQUID</div>
+        <div class="stage"><button class="liquid-btn wave" type="button"><span>DISCOVER</span></button></div>
+        <div class="card-footer"><span>Wave Liquid</span><button class="copy-btn" data-code="waveCode">Copy CSS</button></div>
+        <pre><code id="waveCode">.wave {
+  color: #fff;
+  background: #7045f5;
+  overflow: hidden;
+  isolation: isolate;
+}
+.wave::before {
+  content: "";
+  position: absolute;
+  width: 180%;
+  height: 190%;
+  left: -40%;
+  top: 110%;
+  z-index: -1;
+  border-radius: 40%;
+  background: #3820c9;
+  transition: top .55s ease;
+}
+.wave:hover::before {
+  top: -45%;
+  animation: wave-spin 4s linear infinite;
+}
+@keyframes wave-spin { to { transform: rotate(360deg); } }</code></pre>
+      </article>
+
+      <article class="demo-card">
+        <div class="card-label">03 / BUBBLE LIQUID</div>
+        <div class="stage"><button class="liquid-btn bubble" type="button"><span>START NOW</span></button></div>
+        <div class="card-footer"><span>Bubble Liquid</span><button class="copy-btn" data-code="bubbleCode">Copy CSS</button></div>
+        <pre><code id="bubbleCode">.bubble {
+  color: #fff;
+  background: #00d990;
+  overflow: hidden;
+}
+.bubble::before,
+.bubble::after {
+  content: "";
+  position: absolute;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.35);
+  transition: transform .5s ease;
+}
+.bubble::before { left: 20%; top: 120%; }
+.bubble::after { right: 20%; top: 130%; }
+.bubble:hover::before { transform: translateY(-42px) scale(1.5); }
+.bubble:hover::after { transform: translateY(-52px) scale(1.9); }</code></pre>
+      </article>
+
+      <article class="demo-card">
+        <div class="card-label">04 / GLASS LIQUID</div>
+        <div class="stage"><button class="liquid-btn glass" type="button"><span>VIEW MORE</span></button></div>
+        <div class="card-footer"><span>Glass Liquid</span><button class="copy-btn" data-code="glassCode">Copy CSS</button></div>
+        <pre><code id="glassCode">.glass {
+  color: #fff;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.25);
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px rgba(255,255,255,.2);
+}
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -70%;
+  width: 55%;
+  transform: skewX(-25deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+  transition: left .55s ease;
+}
+.glass:hover::before { left: 130%; }
+.glass:hover { box-shadow: 0 0 22px #7c4dff; }</code></pre>
+      </article>
+
+      <article class="demo-card">
+        <div class="card-label">05 / ELECTRIC LIQUID</div>
+        <div class="stage"><button class="liquid-btn electric" type="button"><span>GET STARTED</span></button></div>
+        <div class="card-footer"><span>Electric Liquid</span><button class="copy-btn" data-code="electricCode">Copy CSS</button></div>
+        <pre><code id="electricCode">.electric {
+  color: #fff;
+  background: #090d18;
+  isolation: isolate;
+}
+.electric::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: -2;
+  border-radius: inherit;
+  background: conic-gradient(#00eaff, #7554ff, #ff2ca8, #00eaff);
+  filter: blur(7px);
+  opacity: .8;
+  animation: electric-spin 3s linear infinite;
+}
+.electric::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  border-radius: inherit;
+  background: #090d18;
+}
+@keyframes electric-spin { to { transform: rotate(360deg); } }</code></pre>
+      </article>
+    </section>
+    <footer>HTML · CSS · JavaScript · No external libraries</footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
